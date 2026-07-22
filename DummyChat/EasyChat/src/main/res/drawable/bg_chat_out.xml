@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Bubble -->
+    <item android:right="6dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#005C4B"/>
+            <corners
+                android:topLeftRadius="18dp"
+                android:topRightRadius="4dp"
+                android:bottomLeftRadius="18dp"
+                android:bottomRightRadius="18dp"/>
+        </shape>
+    </item>
+
+    <!-- Right Tail -->
+    <item
+        android:width="12dp"
+        android:height="12dp"
+        android:gravity="right|top">
+
+        <rotate android:fromDegrees="45">
+            <shape android:shape="rectangle">
+                <solid android:color="#005C4B"/>
+            </shape>
+        </rotate>
+
+    </item>
+
+</layer-list>

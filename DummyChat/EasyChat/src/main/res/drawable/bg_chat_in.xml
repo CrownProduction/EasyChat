@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Tail (drawn first, sits behind/beside the bubble) -->
+    <item
+        android:width="12dp"
+        android:height="14dp"
+        android:gravity="top|left"
+        android:left="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#202C33"/>
+            <corners
+                android:topLeftRadius="0dp"
+                android:topRightRadius="12dp"
+                android:bottomLeftRadius="12dp"
+                android:bottomRightRadius="12dp"/>
+        </shape>
+    </item>
+
+    <!-- Bubble body (offset right to cover the square edge of the tail) -->
+    <item android:left="6dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#202C33"/>
+            <corners
+                android:topLeftRadius="12dp"
+                android:topRightRadius="12dp"
+                android:bottomLeftRadius="12dp"
+                android:bottomRightRadius="12dp"/>
+        </shape>
+    </item>
+
+</layer-list>

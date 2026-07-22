@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1117"
+    android:id="@+id/main"
+
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:background="#161B22"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingEnd="4dp"
+        android:paddingStart="4dp">
+
+        <!-- Back arrow -->
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="#8B949E" />
+
+        <FrameLayout
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="2dp">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/profileImage"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/circle_bg"
+                android:contentDescription="Profile photo"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_profile" />
+
+            <View
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:id="@+id/Online"
+                android:layout_gravity="bottom|end"
+                android:background="@drawable/bg_online_dot" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutContactInfo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingVertical="4dp">
+
+            <TextView
+                android:id="@+id/userName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Ali Hassan"
+                android:textColor="#E6EDF3"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/userStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="online"
+                android:textColor="#3FB950"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+
+
+
+
+
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/chatRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
+            android:paddingHorizontal="10dp"
+            android:paddingTop="8dp"
+            android:scrollbars="none"
+            android:transcriptMode="alwaysScroll"/>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabScrollDown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="10dp"
+            android:contentDescription="Scroll to latest message"
+            android:src="@drawable/ic_arrow_downward"
+            android:visibility="gone"
+            app:backgroundTint="#21262D"
+            app:elevation="6dp"
+            app:fabSize="mini"
+            app:tint="#8B949E"
+            tools:visibility="visible" />
+
+
+
+    </FrameLayout>
+
+
+    <LinearLayout
+        android:id="@+id/inputBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#161B22"
+        android:elevation="8dp"
+        android:gravity="bottom"
+        android:minHeight="60dp"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_input_dark"
+            android:gravity="bottom"
+            android:minHeight="46dp"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnEmoji"
+                android:layout_width="40dp"
+                android:layout_height="46dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Emoji"
+                android:paddingStart="10dp"
+                android:src="@drawable/ic_emoji_outline"
+                />
+
+            <EditText
+                android:id="@+id/messageInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="Message"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLines="6"
+                android:minHeight="46dp"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="10dp"
+                android:textColor="#E6EDF3"
+                android:textColorHint="#484F58"
+                android:textSize="15sp" />
+
+            <ImageButton
+                android:id="@+id/btnAttach"
+                android:layout_width="40dp"
+                android:layout_height="46dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Attach file"
+                android:src="@drawable/ic_attach"
+                />
+
+            <ImageButton
+                android:id="@+id/btnCamera"
+                android:layout_width="40dp"
+                android:visibility="gone"
+                android:layout_height="46dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Camera"
+                android:paddingEnd="8dp"
+                android:src="@drawable/ic_camera"
+                />
+
+        </LinearLayout>
+
+        <ViewSwitcher
+            android:id="@+id/switcherSendMic"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="8dp">
+
+            <ImageButton
+                android:id="@+id/btnMic"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_send_btn"
+                android:contentDescription="Record voice message"
+                android:src="@drawable/ic_mic"
+                />
+
+            <ImageButton
+                android:id="@+id/btnSend"
+                android:layout_width="46dp"
+                android:visibility="gone"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_send_btn"
+                android:contentDescription="Send message"
+                android:src="@drawable/ic_send"
+                />
+
+        </ViewSwitcher>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutRecordingBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#161B22"
+        android:visibility="gone"
+        android:gravity="center_vertical|center"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        >
+
+        <ImageButton
+            android:id="@+id/btnCancelRecord"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Cancel recording"
+            android:src="@drawable/ic_delete"
+            />
+
+        <View
+            android:id="@+id/waveformView"
+            android:layout_width="150sp"
+            android:layout_height="32dp"
+            android:layout_marginHorizontal="8dp"
+
+            android:background="#21262D" />
+
+        <TextView
+            android:id="@+id/tvRecordTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0:00"
+            android:textColor="#E6EDF3"
+            android:textSize="14sp" />
+
+        <View
+            android:id="@+id/viewRecordDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_record_dot" />
+
+    </LinearLayout>
+
+</LinearLayout>
